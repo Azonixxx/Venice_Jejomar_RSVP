@@ -825,31 +825,11 @@ function initBackgroundMusic() {
   if (!audio || !toggleBtn || !labelEl) return;
 
   const TARGET_VOLUME = 0.45;
-  const INTRO_SILENCE_OFFSET = 1.15;
   let userMuted = false;
   let hasStarted = false;
   let isStarting = false;
-  let skippedIntro = false;
   let warmUpActive = false;
   let fadeTimer = null;
-
-  function skipLeadingSilence() {
-    if (skippedIntro || audio.readyState < 1) return;
-    if (audio.currentTime < INTRO_SILENCE_OFFSET) {
-      try {
-        audio.currentTime = INTRO_SILENCE_OFFSET;
-        skippedIntro = true;
-      } catch {
-        // Retry once media becomes seekable
-      }
-    } else {
-      skippedIntro = true;
-    }
-  }
-
-  audio.addEventListener("loadedmetadata", skipLeadingSilence, { once: true });
-  audio.addEventListener("playing", skipLeadingSilence, { once: true });
-  skipLeadingSilence();
 
   function fadeVolume(toVolume, durationMs, onDone) {
     if (fadeTimer) clearInterval(fadeTimer);
@@ -896,14 +876,12 @@ function initBackgroundMusic() {
     try {
       audio.muted = false;
       audio.volume = TARGET_VOLUME;
-      skipLeadingSilence();
       await audio.play();
       if (userMuted) {
         audio.pause();
         audio.muted = true;
         return false;
       }
-      skipLeadingSilence();
       hasStarted = true;
       updateButtonUI(false);
       removeUnlockListeners();
@@ -920,9 +898,9 @@ function initBackgroundMusic() {
     warmUpActive = true;
     audio.muted = true;
     audio.play().then(() => {
-      skipLeadingSilence();
       if (warmUpActive && !hasStarted && !isStarting && !userMuted && audio.muted) {
         audio.pause();
+        audio.currentTime = 0;
       }
       warmUpActive = false;
     }).catch(() => {
