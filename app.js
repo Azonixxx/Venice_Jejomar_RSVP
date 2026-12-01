@@ -704,7 +704,7 @@ function initScrollStorytelling() {
   const heroDarkContent = document.querySelector(".hero-dark-content");
   const heroLightContent = document.querySelector(".hero-light-content");
   const chapterDots = Array.from(document.querySelectorAll(".chapter-dot"));
-  const sections = ["top", "dress-code", "rsvp", "entourage", "guest-responses"]
+  const sections = ["top", "dress-code", "gift-ideas", "rsvp", "entourage", "guest-responses"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -815,6 +815,126 @@ function initEntourageShowcase() {
   });
 }
 
+/**
+ * Background Wedding Music Controller (Automatic playback + clean Mute / Unmute toggle).
+ */
+function initBackgroundMusic() {
+  const audio = document.getElementById("bg-music");
+  const toggleBtn = document.getElementById("music-toggle");
+  const labelEl = document.getElementById("music-label");
+  if (!audio || !toggleBtn || !labelEl) return;
+
+  const TARGET_VOLUME = 0.45;
+  let userMuted = false;
+  let hasStarted = false;
+  let fadeTimer = null;
+
+  function fadeVolume(toVolume, durationMs, onDone) {
+    if (fadeTimer) clearInterval(fadeTimer);
+    const steps = 16;
+    const stepTime = Math.max(15, Math.round(durationMs / steps));
+    const startVol = audio.volume;
+    let step = 0;
+
+    fadeTimer = setInterval(() => {
+      step += 1;
+      const ratio = step / steps;
+      audio.volume = Math.max(0, Math.min(1, startVol + (toVolume - startVol) * ratio));
+      if (step >= steps) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        if (onDone) onDone();
+      }
+    }, stepTime);
+  }
+
+  function updateButtonUI(muted) {
+    toggleBtn.classList.toggle("is-playing", !muted);
+    toggleBtn.classList.toggle("is-muted", muted);
+    toggleBtn.classList.remove("is-waiting");
+    toggleBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+
+    if (muted) {
+      labelEl.textContent = "Unmute";
+      toggleBtn.setAttribute("aria-label", "Unmute wedding music");
+    } else {
+      labelEl.textContent = "Mute";
+      toggleBtn.setAttribute("aria-label", "Mute wedding music");
+    }
+  }
+
+  async function tryAutoPlay() {
+    if (userMuted) return false;
+    try {
+      audio.muted = false;
+      audio.volume = hasStarted ? audio.volume : 0;
+      await audio.play();
+      hasStarted = true;
+      updateButtonUI(false);
+      fadeVolume(TARGET_VOLUME, 900);
+      removeUnlockListeners();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function muteMusic() {
+    userMuted = true;
+    updateButtonUI(true);
+    removeUnlockListeners();
+    fadeVolume(0, 260, () => {
+      audio.pause();
+      audio.muted = true;
+    });
+  }
+
+  function removeUnlockListeners() {
+    window.removeEventListener("pointerdown", unlockOnFirstGesture, true);
+    window.removeEventListener("touchstart", unlockOnFirstGesture, true);
+    window.removeEventListener("keydown", unlockOnFirstGesture, true);
+  }
+
+  function unlockOnFirstGesture(e) {
+    if (e.target && e.target.closest && e.target.closest("#music-toggle")) {
+      return;
+    }
+    if (!userMuted) {
+      tryAutoPlay();
+    }
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    if (!userMuted) {
+      muteMusic();
+    } else {
+      userMuted = false;
+      updateButtonUI(false);
+      tryAutoPlay();
+    }
+  });
+
+  // Pause if guest switches tabs or locks phone; resume automatically when back
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (!userMuted && !audio.paused) {
+        audio.pause();
+      }
+    } else if (!userMuted && hasStarted) {
+      audio.play().catch(() => {});
+    }
+  });
+
+  updateButtonUI(false);
+  // Attempt immediate autoplay right away
+  tryAutoPlay();
+
+  // Silent fallback for mobile browsers that require a first touch to unlock sound
+  window.addEventListener("pointerdown", unlockOnFirstGesture, { capture: true, passive: true });
+  window.addEventListener("touchstart", unlockOnFirstGesture, { capture: true, passive: true });
+  window.addEventListener("keydown", unlockOnFirstGesture, { capture: true });
+}
+
 initSplitTypography();
 initHeroAmbientCanvas();
 initIntroCurtain();
@@ -822,6 +942,7 @@ initScrollStorytelling();
 initEntourageShowcase();
 initTapSparks();
 initCardTilt();
+initBackgroundMusic();
 
 // Load Who's Attending list whenever the page opens or refreshes
 loadAttendanceFromSheet();

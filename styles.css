@@ -1072,6 +1072,16 @@ body.hero-ready .hero-card-right {
   transform: scale(1);
 }
 
+/* Gift Ideas Section — Soft Off-White Editorial Contrast */
+.gift-section {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+}
+
+.gift-frame.is-visible {
+  box-shadow: -12px 12px 0 var(--black);
+}
+
 /* RSVP Search Section — Black Backdrop + Floating Diamond Motes */
 .section-tinted {
   background:
@@ -2551,6 +2561,87 @@ textarea:focus {
 }
 
 /* =========================================================
+   FLOATING MONOCHROME MUSIC / MUTE BUTTON
+   ========================================================= */
+.music-toggle {
+  position: fixed;
+  left: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--white);
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 0 1.5px var(--black), 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s var(--ease-spring), background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.music-toggle.is-muted {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--black);
+  box-shadow: 0 0 0 1.5px var(--white), 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.music-toggle.is-waiting {
+  animation: musicNudge 2.8s ease-in-out infinite;
+}
+
+@keyframes musicNudge {
+  0%, 100% { box-shadow: 0 0 0 1.5px var(--black), 0 10px 24px rgba(0, 0, 0, 0.26); }
+  50%      { box-shadow: 0 0 0 5px rgba(17, 17, 17, 0.28), 0 14px 30px rgba(0, 0, 0, 0.34); }
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.eq-bars span {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+.music-toggle.is-playing .eq-bars span {
+  animation: eqDance 0.9s ease-in-out infinite alternate;
+}
+
+.music-toggle.is-playing .eq-bars span:nth-child(1) { animation-duration: 0.65s; }
+.music-toggle.is-playing .eq-bars span:nth-child(2) { animation-duration: 0.9s; animation-delay: 0.2s; }
+.music-toggle.is-playing .eq-bars span:nth-child(3) { animation-duration: 0.72s; animation-delay: 0.38s; }
+
+@keyframes eqDance {
+  0%   { height: 3px; }
+  100% { height: 13px; }
+}
+
+/* =========================================================
    TABLET & DESKTOP ENHANCEMENTS
    ========================================================= */
 @media (min-width: 600px) {
@@ -2724,6 +2815,8 @@ textarea:focus {
   .block-ornament,
   .little-stars span,
   .footer-ornament,
+  .music-toggle,
+  .eq-bars span,
   .footer-names,
   .ampersand,
   .hero-seal,

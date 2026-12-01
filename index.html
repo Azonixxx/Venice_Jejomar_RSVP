@@ -21,6 +21,7 @@
   <nav class="chapter-nav" aria-label="Page sections">
     <a href="#top" class="chapter-dot is-active" data-target="top" aria-label="Introduction"></a>
     <a href="#dress-code" class="chapter-dot" data-target="dress-code" aria-label="Dress Code"></a>
+    <a href="#gift-ideas" class="chapter-dot" data-target="gift-ideas" aria-label="Gift Ideas"></a>
     <a href="#rsvp" class="chapter-dot" data-target="rsvp" aria-label="Confirm Attendance"></a>
     <a href="#entourage" class="chapter-dot" data-target="entourage" aria-label="Wedding Entourage"></a>
     <a href="#guest-responses" class="chapter-dot" data-target="guest-responses" aria-label="Who's Attending"></a>
@@ -141,6 +142,34 @@
             <img
               src="images/dress-code.jpg"
               alt="Wedding dress code guide"
+              class="dress-code-img"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Ideas Section -->
+    <section class="section gift-section story-chapter" id="gift-ideas">
+      <div class="container">
+        <div class="chapter-thread" data-reveal="thread" aria-hidden="true">
+          <span class="thread-diamond"></span>
+        </div>
+        <p class="section-eyebrow" data-reveal="tracking">With Gratitude</p>
+        <h2 class="section-title" data-reveal="blur-up" data-delay="1">Gift Ideas</h2>
+        <p class="section-lead" data-reveal="up" data-delay="2">
+          Your presence and prayers on our wedding day are the greatest gifts we could ask for.
+          Should you wish to bless us with a gift, a monetary contribution toward our new beginning together would be warmly appreciated.
+        </p>
+
+        <div class="dress-code-stage">
+          <!-- Put your gift ideas photo inside the images/ folder as images/gift-ideas.jpg -->
+          <figure class="dress-code-frame gift-frame" id="gift-ideas-frame" data-reveal="curtain" data-delay="2">
+            <div class="frame-glint" aria-hidden="true"></div>
+            <img
+              src="images/gift-ideas.jpg"
+              alt="Wedding gift ideas guide"
               class="dress-code-img"
               loading="lazy"
             />
@@ -321,7 +350,7 @@
             <ul class="sponsor-list">
               <li><button type="button" class="sponsor-item spark-tap" data-guest="Paulina Carmona"><span class="sponsor-bullet"></span><span>Paulina Carmona</span></button></li>
               <li><button type="button" class="sponsor-item spark-tap" data-guest="Grace Mendoza"><span class="sponsor-bullet"></span><span>Grace Mendoza</span></button></li>
-              <li><button type="button" class="sponsor-item spark-tap" data-guest="Carole Chula Garlit"><span class="sponsor-bullet"></span><span>Carole Chula Garlit</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Carole Chua Garlit"><span class="sponsor-bullet"></span><span>Carole Chua Garlit</span></button></li>
               <li><button type="button" class="sponsor-item spark-tap" data-guest="Corazon Rosal"><span class="sponsor-bullet"></span><span>Corazon Rosal</span></button></li>
               <li><button type="button" class="sponsor-item spark-tap" data-guest="Elvie Estrada"><span class="sponsor-bullet"></span><span>Elvie Estrada</span></button></li>
               <li><button type="button" class="sponsor-item spark-tap" data-guest="Conching Cabading"><span class="sponsor-bullet"></span><span>Conching Cabading</span></button></li>
@@ -453,6 +482,25 @@
       </div>
     </div>
   </div>
+
+  <!-- Background Wedding Music (Drop your MP3 in audio/wedding-song.mp3) -->
+  <audio id="bg-music" autoplay loop preload="auto">
+    <source src="audio/wedding-song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Monochrome Mute Toggle -->
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle is-playing spark-tap"
+    aria-label="Mute wedding music"
+    aria-pressed="false"
+  >
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="music-label">Mute</span>
+  </button>
 
   <!-- Fullscreen Monochrome Celebration & Tap Spark Canvas -->
   <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
