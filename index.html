@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venice &amp; Jejomar — Wedding RSVP</title>
+  <meta name="description" content="Wedding invitation and RSVP for Venice Divinagracia and Jejomar Bajo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hero / Introduction — 50/50 Split Black & White -->
+  <header class="hero" id="top">
+    <div class="hero-panel hero-dark">
+      <div class="hero-frame" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Together with their families</p>
+        <h1 class="couple-names">
+          <span>Venice</span>
+          <span class="ampersand">&amp;</span>
+          <span>Jejomar</span>
+        </h1>
+        <p class="full-names">Venice Divinagracia &bull; Jejomar Bajo</p>
+      </div>
+      <div class="hero-seal" aria-hidden="true">
+        <span>V&amp;J</span>
+      </div>
+    </div>
+
+    <div class="hero-panel hero-light">
+      <div class="hero-content">
+        <p class="hero-kicker">Wedding Invitation</p>
+        <p class="wedding-date">January 15, 2027</p>
+        <p class="intro-copy">
+          We joyfully invite you to celebrate the beginning of our forever.
+          Your presence, prayers, and blessings mean the world to us.
+        </p>
+
+        <div class="event-cards">
+          <div class="event-card event-card-dark">
+            <span class="event-label">Ceremony</span>
+            <strong class="event-value">Lokal ng Bueno</strong>
+            <span class="event-sub">3:00 PM</span>
+          </div>
+          <div class="event-card event-card-light">
+            <span class="event-label">Reception</span>
+            <strong class="event-value">Hermosa Juanita</strong>
+            <span class="event-sub">Following the ceremony</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#rsvp" class="btn btn-primary">RSVP Now</a>
+          <a href="#dress-code" class="btn btn-ghost">Dress Code</a>
+        </div>
+
+        <a href="#dress-code" class="scroll-hint" aria-label="Scroll to dress code">
+          <span>Scroll for details</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dress Code Section -->
+    <section class="section" id="dress-code">
+      <div class="container">
+        <p class="section-eyebrow">Attire Guide</p>
+        <h2 class="section-title">Dress Code</h2>
+        <p class="section-lead">
+          We kindly encourage our guests and entourage to dress in accordance with our wedding motif.
+        </p>
+
+        <figure class="dress-code-frame">
+          <img
+            src="images/dress-code.jpg"
+            alt="Wedding dress code guide"
+            class="dress-code-img"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- RSVP Search Section -->
+    <section class="section section-tinted" id="rsvp">
+      <div class="container">
+        <p class="section-eyebrow">Kindly Respond</p>
+        <h2 class="section-title">Find Your Name</h2>
+        <p class="section-lead">
+          Type your name below and tap it from the list to confirm whether you can celebrate with us.
+        </p>
+
+        <div class="search-card">
+          <label for="guest-search" class="sr-only">Search your name</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="guest-search"
+              class="search-input"
+              placeholder="Search your name (e.g., Mark, Sydney, Edwin)..."
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button type="button" id="clear-search" class="clear-btn" aria-label="Clear search" hidden>&times;</button>
+          </div>
+
+          <p id="search-helper" class="search-helper">
+            Start typing your first or last name to see matches.
+          </p>
+
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Matching guests"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attendance Summary Section -->
+    <section class="section" id="guest-responses">
+      <div class="container">
+        <p class="section-eyebrow">Guest Responses</p>
+        <h2 class="section-title">Who's Coming</h2>
+        <p class="section-lead" id="attendance-subtitle">
+          Refresh the page anytime to see the latest responses.
+        </p>
+
+        <div class="attendance-grid">
+          <div class="attendance-card">
+            <div class="attendance-card-header">
+              <h3>Attending</h3>
+              <span class="count-badge count-badge-dark" id="attending-count">0</span>
+            </div>
+            <ul id="attending-list" class="attendance-list">
+              <li class="attendance-empty">Loading responses...</li>
+            </ul>
+          </div>
+
+          <div class="attendance-card">
+            <div class="attendance-card-header">
+              <h3>Not Attending</h3>
+              <span class="count-badge" id="not-attending-count">0</span>
+            </div>
+            <ul id="not-attending-list" class="attendance-list">
+              <li class="attendance-empty">Loading responses...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-names">Venice &amp; Jejomar</p>
+    <p class="footer-meta">January 15, 2027 &bull; Lokal ng Bueno &bull; 3:00 PM &bull; Hermosa Juanita</p>
+  </footer>
+
+  <!-- RSVP Modal -->
+  <div class="modal-backdrop" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="modal-guest-name" hidden>
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close RSVP dialog">&times;</button>
+
+      <div id="modal-form-view">
+        <span class="role-pill" id="modal-guest-role"></span>
+        <h3 class="modal-title" id="modal-guest-name"></h3>
+        <p class="modal-subtitle">Will you be attending our wedding?</p>
+
+        <form id="rsvp-form">
+          <div class="choice-group" role="radiogroup" aria-label="Attendance response">
+            <label class="choice-option">
+              <input type="radio" name="attendance" value="Attending" required />
+              <span class="choice-card choice-yes">
+                <span class="choice-icon" aria-hidden="true">&#10003;</span>
+                <span>
+                  <strong>Yes, I will attend</strong>
+                  <small>Can't wait to celebrate with you!</small>
+                </span>
+              </span>
+            </label>
+
+            <label class="choice-option">
+              <input type="radio" name="attendance" value="Not Attending" required />
+              <span class="choice-card choice-no">
+                <span class="choice-icon" aria-hidden="true">&times;</span>
+                <span>
+                  <strong>Regretfully, I can't make it</strong>
+                  <small>Sending my warmest wishes from afar</small>
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="rsvp-note" class="field-label">Message for the couple <span>(optional)</span></label>
+            <textarea
+              id="rsvp-note"
+              rows="2"
+              maxlength="240"
+              placeholder="Write a short note or dietary reminder..."
+            ></textarea>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+            Confirm RSVP
+          </button>
+          <button type="button" id="remove-btn" class="btn btn-remove btn-full" hidden>
+            Remove My Response
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="success-view" hidden>
+        <div class="success-badge" aria-hidden="true">&#10003;</div>
+        <h3 class="modal-title" id="success-title">Thank you!</h3>
+        <p class="modal-subtitle" id="success-message"></p>
+        <p class="demo-notice" id="demo-notice" hidden>
+          Demo mode: paste your Google Apps Script Web App URL in <code>app.js</code> to save and sync live responses with Google Sheets.
+        </p>
+        <button type="button" class="btn btn-primary btn-full" id="success-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

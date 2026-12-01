@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Dress Code Placeholder</title>
+  <desc id="desc">Replace this placeholder with your wedding dress code image.</desc>
+  <rect width="800" height="520" rx="16" fill="#f5f5f3" />
+  <rect x="24" y="24" width="752" height="472" rx="12" fill="none" stroke="#c8c8c5" stroke-width="2" stroke-dasharray="10 8" />
+  <circle cx="300" cy="210" r="28" fill="#111111" />
+  <circle cx="366" cy="210" r="28" fill="#4a4a4a" />
+  <circle cx="434" cy="210" r="28" fill="#9a9a9a" />
+  <circle cx="500" cy="210" r="28" fill="#ffffff" stroke="#111111" stroke-width="2" />
+  <text x="400" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#111111">
+    Your Dress Code Image Goes Here
+  </text>
+  <text x="400" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#666666">
+    Put your image in images/dress-code.jpg and update index.html
+  </text>
+</svg>
