@@ -825,9 +825,31 @@ function initBackgroundMusic() {
   if (!audio || !toggleBtn || !labelEl) return;
 
   const TARGET_VOLUME = 0.45;
+  const INTRO_SILENCE_OFFSET = 1.15;
   let userMuted = false;
   let hasStarted = false;
+  let isStarting = false;
+  let skippedIntro = false;
+  let warmUpActive = false;
   let fadeTimer = null;
+
+  function skipLeadingSilence() {
+    if (skippedIntro || audio.readyState < 1) return;
+    if (audio.currentTime < INTRO_SILENCE_OFFSET) {
+      try {
+        audio.currentTime = INTRO_SILENCE_OFFSET;
+        skippedIntro = true;
+      } catch {
+        // Retry once media becomes seekable
+      }
+    } else {
+      skippedIntro = true;
+    }
+  }
+
+  audio.addEventListener("loadedmetadata", skipLeadingSilence, { once: true });
+  audio.addEventListener("playing", skipLeadingSilence, { once: true });
+  skipLeadingSilence();
 
   function fadeVolume(toVolume, durationMs, onDone) {
     if (fadeTimer) clearInterval(fadeTimer);
@@ -864,23 +886,53 @@ function initBackgroundMusic() {
   }
 
   async function tryAutoPlay() {
-    if (userMuted) return false;
+    if (userMuted || isStarting) return false;
+    isStarting = true;
+    warmUpActive = false;
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
     try {
       audio.muted = false;
-      audio.volume = hasStarted ? audio.volume : 0;
+      audio.volume = TARGET_VOLUME;
+      skipLeadingSilence();
       await audio.play();
+      if (userMuted) {
+        audio.pause();
+        audio.muted = true;
+        return false;
+      }
+      skipLeadingSilence();
       hasStarted = true;
       updateButtonUI(false);
-      fadeVolume(TARGET_VOLUME, 900);
       removeUnlockListeners();
       return true;
     } catch {
       return false;
+    } finally {
+      isStarting = false;
     }
+  }
+
+  function warmUpAudioBuffer() {
+    if (hasStarted || isStarting || userMuted || !audio.paused) return;
+    warmUpActive = true;
+    audio.muted = true;
+    audio.play().then(() => {
+      skipLeadingSilence();
+      if (warmUpActive && !hasStarted && !isStarting && !userMuted && audio.muted) {
+        audio.pause();
+      }
+      warmUpActive = false;
+    }).catch(() => {
+      warmUpActive = false;
+    });
   }
 
   function muteMusic() {
     userMuted = true;
+    warmUpActive = false;
     updateButtonUI(true);
     removeUnlockListeners();
     fadeVolume(0, 260, () => {
@@ -892,6 +944,8 @@ function initBackgroundMusic() {
   function removeUnlockListeners() {
     window.removeEventListener("pointerdown", unlockOnFirstGesture, true);
     window.removeEventListener("touchstart", unlockOnFirstGesture, true);
+    window.removeEventListener("touchend", unlockOnFirstGesture, true);
+    window.removeEventListener("click", unlockOnFirstGesture, true);
     window.removeEventListener("keydown", unlockOnFirstGesture, true);
   }
 
@@ -926,12 +980,18 @@ function initBackgroundMusic() {
   });
 
   updateButtonUI(false);
-  // Attempt immediate autoplay right away
-  tryAutoPlay();
+  // Attempt immediate autoplay right away; if blocked, warm up buffer while muted
+  tryAutoPlay().then((started) => {
+    if (!started) {
+      warmUpAudioBuffer();
+    }
+  });
 
-  // Silent fallback for mobile browsers that require a first touch to unlock sound
+  // Silent fallback for browsers that require a first interaction to unlock sound
   window.addEventListener("pointerdown", unlockOnFirstGesture, { capture: true, passive: true });
   window.addEventListener("touchstart", unlockOnFirstGesture, { capture: true, passive: true });
+  window.addEventListener("touchend", unlockOnFirstGesture, { capture: true, passive: true });
+  window.addEventListener("click", unlockOnFirstGesture, { capture: true, passive: true });
   window.addEventListener("keydown", unlockOnFirstGesture, { capture: true });
 }
 
