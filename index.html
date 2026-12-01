@@ -14,54 +14,93 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scrollytelling Reading Progress Thread -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Scrollytelling Side Chapter Diamonds -->
+  <nav class="chapter-nav" aria-label="Page sections">
+    <a href="#top" class="chapter-dot is-active" data-target="top" aria-label="Introduction"></a>
+    <a href="#dress-code" class="chapter-dot" data-target="dress-code" aria-label="Dress Code"></a>
+    <a href="#rsvp" class="chapter-dot" data-target="rsvp" aria-label="Confirm Attendance"></a>
+    <a href="#entourage" class="chapter-dot" data-target="entourage" aria-label="Wedding Entourage"></a>
+    <a href="#guest-responses" class="chapter-dot" data-target="guest-responses" aria-label="Who's Attending"></a>
+  </nav>
+
+  <!-- Opening Theatrical Monochrome Curtain -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="curtain-half curtain-top"></div>
+    <div class="curtain-half curtain-bottom"></div>
+    <div class="curtain-beam"></div>
+    <div class="curtain-crest">
+      <span class="crest-ring crest-ring-1"></span>
+      <span class="crest-ring crest-ring-2"></span>
+      <span class="curtain-monogram">V&amp;J</span>
+      <span class="curtain-rule"></span>
+      <span class="curtain-date">01 &middot; 15 &middot; 2027</span>
+    </div>
+  </div>
+
   <!-- Hero / Introduction — 50/50 Split Black & White -->
   <header class="hero" id="top">
     <div class="hero-panel hero-dark">
-      <div class="hero-frame" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow">Together with their families</p>
-        <h1 class="couple-names">
-          <span>Venice</span>
-          <span class="ampersand">&amp;</span>
-          <span>Jejomar</span>
-        </h1>
-        <p class="full-names">Venice Divinagracia &bull; Jejomar Bajo</p>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="hero-frame" aria-hidden="true">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
       </div>
-      <div class="hero-seal" aria-hidden="true">
-        <span>V&amp;J</span>
+      <div class="hero-content hero-dark-content">
+        <p class="eyebrow hero-anim" style="--hero-delay: 0.08s">Together with their families</p>
+        <h1 class="couple-names">
+          <span class="name-word" data-split="chars" data-base-delay="0.16">Venice</span>
+          <span class="ampersand" style="--hero-delay: 0.42s">&amp;</span>
+          <span class="name-word" data-split="chars" data-base-delay="0.48">Jejomar</span>
+        </h1>
+        <p class="full-names hero-anim" style="--hero-delay: 0.78s">Venice Divinagracia &bull; Jejomar Bajo</p>
+      </div>
+      <div class="hero-seal" id="hero-seal" aria-hidden="true">
+        <svg class="seal-orbit seal-orbit-outer" viewBox="0 0 100 100" width="92" height="92">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5" />
+        </svg>
+        <svg class="seal-orbit seal-orbit-inner" viewBox="0 0 100 100" width="76" height="76">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1 6" />
+        </svg>
+        <span class="seal-text">V&amp;J</span>
       </div>
     </div>
 
     <div class="hero-panel hero-light">
-      <div class="hero-content">
-        <p class="hero-kicker">Wedding Invitation</p>
-        <p class="wedding-date">January 15, 2027</p>
-        <p class="intro-copy">
+      <div class="hero-content hero-light-content">
+        <p class="hero-kicker hero-anim" style="--hero-delay: 0.28s">Wedding Invitation</p>
+        <p class="wedding-date hero-anim" style="--hero-delay: 0.42s">January 15, 2027</p>
+        <p class="intro-copy hero-anim" style="--hero-delay: 0.56s">
           We joyfully invite you to celebrate the beginning of our forever.
           Your presence, prayers, and blessings mean the world to us.
         </p>
 
         <div class="event-cards">
-          <div class="event-card event-card-dark">
+          <div class="event-card event-card-dark hero-card-left tilt-card" style="--hero-delay: 0.68s">
             <span class="event-label">Ceremony</span>
             <strong class="event-value">Lokal ng Bueno</strong>
             <span class="event-sub">3:00 PM</span>
           </div>
-          <div class="event-card event-card-light">
+          <div class="event-card event-card-light hero-card-right tilt-card" style="--hero-delay: 0.78s">
             <span class="event-label">Reception</span>
             <strong class="event-value">Hermosa Juanita</strong>
             <span class="event-sub">Following the ceremony</span>
           </div>
         </div>
 
-        <div class="hero-actions">
-          <a href="#rsvp" class="btn btn-primary">RSVP Now</a>
-          <a href="#dress-code" class="btn btn-ghost">Dress Code</a>
+        <div class="hero-actions hero-anim" style="--hero-delay: 0.9s">
+          <a href="#rsvp" class="btn btn-primary btn-sheen spark-tap">RSVP Now</a>
+          <a href="#dress-code" class="btn btn-ghost spark-tap">Dress Code</a>
         </div>
 
-        <a href="#dress-code" class="scroll-hint" aria-label="Scroll to dress code">
+        <a href="#dress-code" class="scroll-hint hero-anim" style="--hero-delay: 1.04s" aria-label="Scroll to dress code">
           <span>Scroll for details</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="scroll-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </a>
@@ -69,91 +108,309 @@
     </div>
   </header>
 
+  <!-- Kinetic Editorial Wedding Marquee Ribbon -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Venice &amp; Jejomar</span><span class="marquee-star">&#10022;</span>
+      <span>January 15, 2027</span><span class="marquee-star">&#10022;</span>
+      <span>Lokal ng Bueno &middot; 3:00 PM</span><span class="marquee-star">&#10022;</span>
+      <span>Hermosa Juanita</span><span class="marquee-star">&#10022;</span>
+      <span>Venice &amp; Jejomar</span><span class="marquee-star">&#10022;</span>
+      <span>January 15, 2027</span><span class="marquee-star">&#10022;</span>
+      <span>Lokal ng Bueno &middot; 3:00 PM</span><span class="marquee-star">&#10022;</span>
+      <span>Hermosa Juanita</span><span class="marquee-star">&#10022;</span>
+    </div>
+  </div>
+
   <main>
     <!-- Dress Code Section -->
-    <section class="section" id="dress-code">
+    <section class="section story-chapter" id="dress-code">
       <div class="container">
-        <p class="section-eyebrow">Attire Guide</p>
-        <h2 class="section-title">Dress Code</h2>
-        <p class="section-lead">
+        <div class="chapter-thread" data-reveal="thread" aria-hidden="true">
+          <span class="thread-diamond"></span>
+        </div>
+        <p class="section-eyebrow" data-reveal="tracking">Attire Guide</p>
+        <h2 class="section-title" data-reveal="blur-up" data-delay="1">Dress Code</h2>
+        <p class="section-lead" data-reveal="up" data-delay="2">
           We kindly encourage our guests and entourage to dress in accordance with our wedding motif.
         </p>
 
-        <figure class="dress-code-frame">
-          <img
-            src="images/dress-code.jpg"
-            alt="Wedding dress code guide"
-            class="dress-code-img"
-            loading="lazy"
-          />
-        </figure>
-      </div>
-    </section>
-
-    <!-- RSVP Search Section -->
-    <section class="section section-tinted" id="rsvp">
-      <div class="container">
-        <p class="section-eyebrow">Kindly Respond</p>
-        <h2 class="section-title">Find Your Name</h2>
-        <p class="section-lead">
-          Type your name below and tap it from the list to confirm whether you can celebrate with us.
-        </p>
-
-        <div class="search-card">
-          <label for="guest-search" class="sr-only">Search your name</label>
-          <div class="search-input-wrap">
-            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              type="search"
-              id="guest-search"
-              class="search-input"
-              placeholder="Search your name (e.g., Mark, Sydney, Edwin)..."
-              autocomplete="off"
-              autocorrect="off"
-              spellcheck="false"
+        <div class="dress-code-stage">
+          <figure class="dress-code-frame" id="dress-code-frame" data-reveal="curtain" data-delay="2">
+            <div class="frame-glint" aria-hidden="true"></div>
+            <img
+              src="images/dress-code.jpg"
+              alt="Wedding dress code guide"
+              class="dress-code-img"
+              loading="lazy"
             />
-            <button type="button" id="clear-search" class="clear-btn" aria-label="Clear search" hidden>&times;</button>
-          </div>
-
-          <p id="search-helper" class="search-helper">
-            Start typing your first or last name to see matches.
-          </p>
-
-          <ul id="search-results" class="search-results" role="listbox" aria-label="Matching guests"></ul>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Attendance Summary Section -->
-    <section class="section" id="guest-responses">
+    <!-- RSVP Registration Section (First & Last Name) -->
+    <section class="section section-tinted story-chapter" id="rsvp">
+      <div class="rsvp-ambient" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <div class="container">
-        <p class="section-eyebrow">Guest Responses</p>
-        <h2 class="section-title">Who's Coming</h2>
-        <p class="section-lead" id="attendance-subtitle">
-          Refresh the page anytime to see the latest responses.
+        <div class="chapter-thread chapter-thread-light" data-reveal="thread" aria-hidden="true">
+          <span class="thread-diamond"></span>
+        </div>
+        <p class="section-eyebrow" data-reveal="tracking">Kindly Respond</p>
+        <h2 class="section-title" data-reveal="blur-up" data-delay="1">Confirm Your Attendance</h2>
+        <p class="section-lead" data-reveal="up" data-delay="2">
+          Enter your first and last name below to be added to our guest list for the wedding.
         </p>
 
-        <div class="attendance-grid">
-          <div class="attendance-card">
-            <div class="attendance-card-header">
-              <h3>Attending</h3>
-              <span class="count-badge count-badge-dark" id="attending-count">0</span>
+        <div class="search-card rsvp-card" data-reveal="flip-up" data-delay="3">
+          <form id="rsvp-form" novalidate>
+            <div class="name-fields">
+              <div class="field">
+                <label for="first-name" class="field-label">First Name</label>
+                <input
+                  type="text"
+                  id="first-name"
+                  name="firstName"
+                  class="text-input"
+                  placeholder="e.g., Maria"
+                  autocomplete="given-name"
+                  maxlength="60"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="last-name" class="field-label">Last Name</label>
+                <input
+                  type="text"
+                  id="last-name"
+                  name="lastName"
+                  class="text-input"
+                  placeholder="e.g., Santos"
+                  autocomplete="family-name"
+                  maxlength="60"
+                  required
+                />
+              </div>
             </div>
-            <ul id="attending-list" class="attendance-list">
-              <li class="attendance-empty">Loading responses...</li>
+
+            <div class="field">
+              <label for="rsvp-note" class="field-label">Message for the couple <span>(optional)</span></label>
+              <textarea
+                id="rsvp-note"
+                rows="2"
+                maxlength="240"
+                placeholder="Write a short greeting or note..."
+              ></textarea>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-full btn-sheen spark-tap">
+              Confirm Attendance
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wedding Entourage Section — Modern 50/50 Editorial Lookbook -->
+    <section class="section entourage-section story-chapter" id="entourage">
+      <div class="entourage-bg-rings" aria-hidden="true">
+        <span class="bg-ring bg-ring-1"></span>
+        <span class="bg-ring bg-ring-2"></span>
+      </div>
+
+      <div class="container container-wide">
+        <div class="chapter-thread" data-reveal="thread" aria-hidden="true">
+          <span class="thread-diamond"></span>
+        </div>
+        <p class="section-eyebrow" data-reveal="tracking">With Love &amp; Honor</p>
+        <h2 class="section-title" data-reveal="blur-up" data-delay="1">Wedding Entourage</h2>
+        <p class="section-lead" data-reveal="up" data-delay="2">
+          The beloved family and cherished friends standing beside us on our special day.
+        </p>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div class="entourage-tabs" role="tablist" aria-label="Filter wedding entourage" data-reveal="up" data-delay="2">
+          <button type="button" class="entourage-tab is-active spark-tap" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="entourage-tab spark-tap" role="tab" aria-selected="false" data-filter="parents">Parents</button>
+          <button type="button" class="entourage-tab spark-tap" role="tab" aria-selected="false" data-filter="sponsors">Ninong &amp; Ninang</button>
+          <button type="button" class="entourage-tab spark-tap" role="tab" aria-selected="false" data-filter="abay">Abay</button>
+          <button type="button" class="entourage-tab spark-tap" role="tab" aria-selected="false" data-filter="little">Flower Girl &amp; Bearer</button>
+        </div>
+
+        <!-- 50/50 Couple Banner -->
+        <div class="couple-banner" data-reveal="flip-up" data-delay="2" data-category="couple">
+          <div class="couple-half couple-half-dark">
+            <span class="couple-tag">The Bride</span>
+            <strong class="couple-full">Venice Divinagracia</strong>
+          </div>
+          <div class="couple-crest" aria-hidden="true"><span>&amp;</span></div>
+          <div class="couple-half couple-half-light">
+            <span class="couple-tag">The Groom</span>
+            <strong class="couple-full">Jejomar Bajo</strong>
+          </div>
+        </div>
+
+        <!-- 01 · Parents -->
+        <article class="entourage-block parents-block" data-category="parents" data-reveal="up" data-delay="2">
+          <header class="block-header">
+            <span class="block-index">01</span>
+            <div class="block-titles">
+              <span class="block-kicker">Our Pillars of Love</span>
+              <h3 class="block-title">Parents</h3>
+            </div>
+            <span class="block-ornament" aria-hidden="true">&#10022;</span>
+          </header>
+
+          <div class="parents-grid">
+            <button type="button" class="entourage-plaque spark-tap" data-guest="Norway">
+              <span class="plaque-star" aria-hidden="true">&#10022;</span>
+              <span class="plaque-name">Norway</span>
+            </button>
+            <button type="button" class="entourage-plaque spark-tap" data-guest="Rodolfo">
+              <span class="plaque-star" aria-hidden="true">&#10022;</span>
+              <span class="plaque-name">Rodolfo</span>
+            </button>
+            <button type="button" class="entourage-plaque spark-tap" data-guest="Josephine">
+              <span class="plaque-star" aria-hidden="true">&#10022;</span>
+              <span class="plaque-name">Josephine</span>
+            </button>
+            <button type="button" class="entourage-plaque spark-tap" data-guest="Jimmy">
+              <span class="plaque-star" aria-hidden="true">&#10022;</span>
+              <span class="plaque-name">Jimmy</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 02 · Principal Sponsors (50/50 Black & White Mirror Spread) -->
+        <div class="sponsors-spread" data-category="sponsors">
+          <article class="sponsor-column sponsor-column-dark" data-reveal="swing-left" data-delay="2">
+            <span class="col-corner col-tl" aria-hidden="true"></span>
+            <span class="col-corner col-br" aria-hidden="true"></span>
+            <header class="sponsor-header">
+              <span class="block-index block-index-light">02A</span>
+              <span class="sponsor-kicker">Principal Sponsors</span>
+              <h3 class="sponsor-title">Ninong</h3>
+            </header>
+            <ul class="sponsor-list">
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Edwin Briones"><span class="sponsor-bullet"></span><span>Edwin Briones</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Jelly Topacio"><span class="sponsor-bullet"></span><span>Jelly Topacio</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Marcelo Lualhati"><span class="sponsor-bullet"></span><span>Marcelo Lualhati</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Antonio Baranda"><span class="sponsor-bullet"></span><span>Antonio Baranda</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Edwin Bustillos"><span class="sponsor-bullet"></span><span>Edwin Bustillos</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Roberto Garlit"><span class="sponsor-bullet"></span><span>Roberto Garlit</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Seferino Pertubal"><span class="sponsor-bullet"></span><span>Seferino Pertubal</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Celestino Bajo"><span class="sponsor-bullet"></span><span>Celestino Bajo</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Moises Austria Manaluz"><span class="sponsor-bullet"></span><span>Moises Austria Manaluz</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Frederick Acorda"><span class="sponsor-bullet"></span><span>Frederick Acorda</span></button></li>
             </ul>
+          </article>
+
+          <article class="sponsor-column sponsor-column-light" data-reveal="swing-right" data-delay="3">
+            <span class="col-corner col-tl" aria-hidden="true"></span>
+            <span class="col-corner col-br" aria-hidden="true"></span>
+            <header class="sponsor-header">
+              <span class="block-index">02B</span>
+              <span class="sponsor-kicker">Principal Sponsors</span>
+              <h3 class="sponsor-title">Ninang</h3>
+            </header>
+            <ul class="sponsor-list">
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Paulina Carmona"><span class="sponsor-bullet"></span><span>Paulina Carmona</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Grace Mendoza"><span class="sponsor-bullet"></span><span>Grace Mendoza</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Carole Chula Garlit"><span class="sponsor-bullet"></span><span>Carole Chula Garlit</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Corazon Rosal"><span class="sponsor-bullet"></span><span>Corazon Rosal</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Elvie Estrada"><span class="sponsor-bullet"></span><span>Elvie Estrada</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Conching Cabading"><span class="sponsor-bullet"></span><span>Conching Cabading</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Esmenia Rico"><span class="sponsor-bullet"></span><span>Esmenia Rico</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Winalyn Urbano"><span class="sponsor-bullet"></span><span>Winalyn Urbano</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Tessie Moreno"><span class="sponsor-bullet"></span><span>Tessie Moreno</span></button></li>
+              <li><button type="button" class="sponsor-item spark-tap" data-guest="Wilda Eng"><span class="sponsor-bullet"></span><span>Wilda Eng</span></button></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 03 · Abay (Featured Best Man & Bridesmaid + Paired Grid) -->
+        <article class="entourage-block abay-block" data-category="abay" data-reveal="flip-up" data-delay="2">
+          <header class="block-header">
+            <span class="block-index">03</span>
+            <div class="block-titles">
+              <span class="block-kicker">Standing By Our Side</span>
+              <h3 class="block-title">Abay</h3>
+            </div>
+            <span class="block-ornament" aria-hidden="true">&#10022;</span>
+          </header>
+
+          <!-- Featured Lead Pair -->
+          <div class="lead-pair">
+            <button type="button" class="lead-card lead-card-dark tilt-card spark-tap" data-guest="Mark Bueno">
+              <span class="lead-role">Best Man</span>
+              <strong class="lead-name">Mark Bueno</strong>
+            </button>
+            <button type="button" class="lead-card lead-card-light tilt-card spark-tap" data-guest="Sydney Divinagracia">
+              <span class="lead-role">Bridesmaid</span>
+              <strong class="lead-name">Sydney Divinagracia</strong>
+            </button>
           </div>
 
-          <div class="attendance-card">
+          <div class="abay-grid">
+            <button type="button" class="abay-pill spark-tap" data-guest="Glen Car Espique"><span>Glen Car Espique</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="Jemilyn Bajo"><span>Jemilyn Bajo</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="Lee Robin Rosal"><span>Lee Robin Rosal</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="China Divinagracia"><span>China Divinagracia</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="Ivan San Andress"><span>Ivan San Andress</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="Mehai Bajo"><span>Mehai Bajo</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="Charles Kent"><span>Charles Kent</span></button>
+            <button type="button" class="abay-pill spark-tap" data-guest="Ashka Cotoner"><span>Ashka Cotoner</span></button>
+          </div>
+        </article>
+
+        <!-- 04 · Flower Girl & Ring Bearer -->
+        <article class="entourage-block little-block" data-category="little" data-reveal="up" data-delay="2">
+          <div class="little-stars" aria-hidden="true">
+            <span>&#10022;</span><span>&#10023;</span><span>&#10022;</span>
+          </div>
+          <span class="block-index block-index-light">04</span>
+          <p class="little-kicker">Leading Our Walk Down the Aisle</p>
+          <h3 class="little-title">Flower Girl &amp; Ring Bearer</h3>
+
+          <div class="little-pair">
+            <button type="button" class="little-card spark-tap" data-guest="Aaliyah Star Zapanta">
+              <span class="little-role">Flower Girl</span>
+              <strong class="little-name">Aaliyah Star Zapanta</strong>
+            </button>
+            <button type="button" class="little-card spark-tap" data-guest="Bryze Gideon Santos">
+              <span class="little-role">Ring Bearer</span>
+              <strong class="little-name">Bryze Gideon Santos</strong>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Attendance Summary Section (Who's Attending Only) -->
+    <section class="section story-chapter" id="guest-responses">
+      <div class="container">
+        <div class="chapter-thread" data-reveal="thread" aria-hidden="true">
+          <span class="thread-diamond"></span>
+        </div>
+        <p class="section-eyebrow" data-reveal="tracking">Confirmed Guests</p>
+        <h2 class="section-title" data-reveal="blur-up" data-delay="1">Who's Attending</h2>
+        <p class="section-lead" id="attendance-subtitle" data-reveal="up" data-delay="2">
+          Refresh the page anytime to see everyone celebrating with us.
+        </p>
+
+        <div class="attendance-single">
+          <div class="attendance-card attendance-card-featured" data-reveal="flip-up" data-delay="2">
             <div class="attendance-card-header">
-              <h3>Not Attending</h3>
-              <span class="count-badge" id="not-attending-count">0</span>
+              <h3>Attending Guests</h3>
+              <span class="count-badge count-badge-dark" id="attending-count">0</span>
             </div>
-            <ul id="not-attending-list" class="attendance-list">
-              <li class="attendance-empty">Loading responses...</li>
+            <ul id="attending-list" class="attendance-list attendance-list-grid">
+              <li class="attendance-empty">Loading guest list...</li>
             </ul>
           </div>
         </div>
@@ -162,77 +419,43 @@
   </main>
 
   <footer class="footer">
-    <p class="footer-names">Venice &amp; Jejomar</p>
-    <p class="footer-meta">January 15, 2027 &bull; Lokal ng Bueno &bull; 3:00 PM &bull; Hermosa Juanita</p>
+    <div class="footer-inner" data-reveal="blur-up">
+      <span class="footer-ornament" aria-hidden="true">&#10022;</span>
+      <p class="footer-names">Venice &amp; Jejomar</p>
+      <p class="footer-meta">January 15, 2027 &bull; Lokal ng Bueno &bull; 3:00 PM &bull; Hermosa Juanita</p>
+    </div>
   </footer>
 
-  <!-- RSVP Modal -->
-  <div class="modal-backdrop" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="modal-guest-name" hidden>
+  <!-- Confirmation & Remove Modal -->
+  <div class="modal-backdrop" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
     <div class="modal-sheet">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Close RSVP dialog">&times;</button>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
 
-      <div id="modal-form-view">
-        <span class="role-pill" id="modal-guest-role"></span>
-        <h3 class="modal-title" id="modal-guest-name"></h3>
-        <p class="modal-subtitle">Will you be attending our wedding?</p>
-
-        <form id="rsvp-form">
-          <div class="choice-group" role="radiogroup" aria-label="Attendance response">
-            <label class="choice-option">
-              <input type="radio" name="attendance" value="Attending" required />
-              <span class="choice-card choice-yes">
-                <span class="choice-icon" aria-hidden="true">&#10003;</span>
-                <span>
-                  <strong>Yes, I will attend</strong>
-                  <small>Can't wait to celebrate with you!</small>
-                </span>
-              </span>
-            </label>
-
-            <label class="choice-option">
-              <input type="radio" name="attendance" value="Not Attending" required />
-              <span class="choice-card choice-no">
-                <span class="choice-icon" aria-hidden="true">&times;</span>
-                <span>
-                  <strong>Regretfully, I can't make it</strong>
-                  <small>Sending my warmest wishes from afar</small>
-                </span>
-              </span>
-            </label>
-          </div>
-
-          <div class="field">
-            <label for="rsvp-note" class="field-label">Message for the couple <span>(optional)</span></label>
-            <textarea
-              id="rsvp-note"
-              rows="2"
-              maxlength="240"
-              placeholder="Write a short note or dietary reminder..."
-            ></textarea>
-          </div>
-
-          <p id="form-error" class="form-error" role="alert" hidden></p>
-
-          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
-            Confirm RSVP
-          </button>
-          <button type="button" id="remove-btn" class="btn btn-remove btn-full" hidden>
-            Remove My Response
-          </button>
-        </form>
+      <div id="modal-confirm-remove" class="success-view" hidden>
+        <div class="success-badge success-badge-outline" aria-hidden="true">&times;</div>
+        <h3 class="modal-title" id="confirm-remove-title">Remove Guest?</h3>
+        <p class="modal-subtitle" id="confirm-remove-message"></p>
+        <p id="remove-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary btn-full" id="confirm-remove-btn">Yes, Remove</button>
+          <button type="button" class="btn btn-remove btn-full" id="cancel-remove-btn">Cancel</button>
+        </div>
       </div>
 
       <div id="modal-success-view" class="success-view" hidden>
-        <div class="success-badge" aria-hidden="true">&#10003;</div>
+        <div class="success-badge" id="success-badge" aria-hidden="true">&#10003;</div>
         <h3 class="modal-title" id="success-title">Thank you!</h3>
         <p class="modal-subtitle" id="success-message"></p>
         <p class="demo-notice" id="demo-notice" hidden>
           Demo mode: paste your Google Apps Script Web App URL in <code>app.js</code> to save and sync live responses with Google Sheets.
         </p>
-        <button type="button" class="btn btn-primary btn-full" id="success-done-btn">Done</button>
+        <button type="button" class="btn btn-primary btn-full spark-tap" id="success-done-btn">Done</button>
       </div>
     </div>
   </div>
+
+  <!-- Fullscreen Monochrome Celebration & Tap Spark Canvas -->
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
 
   <script src="app.js"></script>
 </body>
